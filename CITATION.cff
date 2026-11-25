@@ -1,10 +1,61 @@
 cff-version: 1.2.0
-message: "Please cite the anonymous manuscript when using RoboDemo."
+message: "Please cite the RoboDemo arXiv paper when using this software."
 title: "RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation"
 type: software
 authors:
-  - name: Anonymous Authors
+  - family-names: Ma
+    given-names: Xiangkai
+  - family-names: Yuan
+    given-names: Zhihao
+  - family-names: Zhai
+    given-names: Linbo
+  - family-names: Wang
+    given-names: Xinyi
+  - family-names: Wang
+    given-names: Junjie
+  - family-names: Xu
+    given-names: Sheng
+  - family-names: Liu
+    given-names: Guiliang
+  - family-names: Zhang
+    given-names: Han
+  - family-names: Chen
+    given-names: Chuyi
+  - family-names: Gao
+    given-names: Jifeng
+  - family-names: Li
+    given-names: Wenzhong
 version: v0.1-evaluation
 url: "https://robodemo-2027.github.io/"
 repository-code: "https://github.com/robodemo-2027/RoboDemo"
 license: MIT
+preferred-citation:
+  type: article
+  title: "RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation"
+  authors:
+    - family-names: Ma
+      given-names: Xiangkai
+    - family-names: Yuan
+      given-names: Zhihao
+    - family-names: Zhai
+      given-names: Linbo
+    - family-names: Wang
+      given-names: Xinyi
+    - family-names: Wang
+      given-names: Junjie
+    - family-names: Xu
+      given-names: Sheng
+    - family-names: Liu
+      given-names: Guiliang
+    - family-names: Zhang
+      given-names: Han
+    - family-names: Chen
+      given-names: Chuyi
+    - family-names: Gao
+      given-names: Jifeng
+    - family-names: Li
+      given-names: Wenzhong
+  journal: arXiv
+  volume: "abs/2611.32256"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.32256"

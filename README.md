@@ -3,9 +3,11 @@
 <h1>RoboDemo</h1>
 <h3>Reconciling Demonstration Intent and Execution Progress<br>for Long-Horizon Manipulation</h3>
 
-<p>Anonymous Authors &middot; Manuscript under review</p>
+<p>arXiv preprint &middot; 2026</p>
 
 <p>
+  <a href="https://arxiv.org/abs/2611.32256"><strong>Paper (arXiv)</strong></a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
   <a href="https://robodemo-2027.github.io/"><strong>Project Page</strong></a>
   &nbsp;&nbsp;&middot;&nbsp;&nbsp;
   <a href="https://huggingface.co/collections/mxk1998/robodemo-6afc7693656d0965ce5466bc"><strong>Model Weights</strong></a>
@@ -369,14 +371,19 @@ in the code and [licenses](licenses/). See [NOTICE](NOTICE.md).
 RoboDemo code is released under the [MIT License](LICENSE). Third-party
 components retain their respective licenses.
 
-## Anonymous Citation
+## Citation
 
 ```bibtex
-@misc{anonymous2027robodemo,
-  title  = {RoboDemo: Reconciling Demonstration Intent and Execution
-            Progress for Long-Horizon Manipulation},
-  author = {Anonymous Authors},
-  year   = {2027},
-  note   = {Manuscript under review}
+@misc{ma2026robodemoreconcilingdemonstrationintent,
+  title = {RoboDemo: Reconciling Demonstration Intent and Execution
+           Progress for Long-Horizon Manipulation},
+  author = {Xiangkai Ma and Zhihao Yuan and Linbo Zhai and Xinyi Wang
+            and Junjie Wang and Sheng Xu and Guiliang Liu and Han Zhang
+            and Chuyi Chen and Jifeng Gao and Wenzhong Li},
+  year = {2026},
+  eprint = {2611.32256},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.32256}
 }
 ```
