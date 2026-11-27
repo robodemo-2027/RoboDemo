@@ -47,13 +47,18 @@ evaluation image, with profile-based asset setup and an Apptainer launcher.
 - [x] **Getting started:** two end-to-end tested minimal inference examples, recorded inputs, and per-model single/eight-GPU launchers.
 - [x] **Retrieval:** scorer weights and GPT annotation data bundled in [resources/refreward](resources/refreward), plus compact reference maps.
 - [x] **Environment:** [downloadable Docker image](https://huggingface.co/mxk1998/RoboDemo-Docker), pinned dependencies, diagnostics and a [complete GPU simulator test](docs/validation/20261119-container.json).
-- [x] **Tests:** 113 CPU regression tests per policy variant and [five-model H200 memory measurements](docs/evaluation-scaling.md).
+- [x] **Tests:** [395 public CPU tests passed, 1 historical-fixture test skipped](docs/training-validation.md), plus [five-model H200 memory measurements](docs/evaluation-scaling.md).
 - [x] **Parallel evaluation:** [two GPUs with two workers each](docs/validation/20261119-concurrency.json), four complete episodes and a successful merge; 42.77 GiB peak per GPU.
-- [x] **Automation:** [GitHub Actions](environments/ci/README.md) runs complete human/robot CPU regression suites and inspects the included inputs on every push and pull request.
+- [x] **Automation:** [all five CI jobs passed](https://github.com/robodemo-2027/RoboDemo/actions/runs/45940672497): two evaluation variants, three training families, training entrypoints and sample checks.
 - [x] **Asset preparation:** [profile-based downloads](docs/data-preparation.md), bundled temporal-encoder source, and resumable retrieval-feature extraction.
 - [x] **Managed containers:** [Apptainer instructions and launcher](docs/apptainer.md), without a nested Docker daemon.
-- [ ] **Validation next:** end-to-end evaluation on eight physical GPUs.
 - [x] **Training:** [all five policy variants and Refreward](training/README.md), data preparation, task splits, training environment and launch recipes.
+
+### Remaining Validation
+
+- [ ] **Eight GPUs:** end-to-end evaluation on eight physical GPUs.
+- [ ] **Docker GPU startup:** Docker Engine/NVIDIA Container Toolkit on a supported host. The published evaluation image has already passed GPU evaluation through Apptainer.
+- [ ] **Training container:** build and GPU-test the new [training Dockerfile](environments/Dockerfile.training).
 
 **Start here:** [Choose a reproduction path](docs/reproduce.md) &middot;
 [Evaluate a checkpoint](docs/quickstart.md) &middot;

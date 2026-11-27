@@ -77,7 +77,7 @@ headroom. Episode count changes runtime, not per-worker memory.
 
 ## Validation Status
 
-Last reviewed: November 20, 2026.
+Last reviewed: November 27, 2026.
 
 | Item | Completed | Details / remaining check |
 | --- | --- | --- |
@@ -88,7 +88,9 @@ Last reviewed: November 20, 2026.
 | Concurrent evaluation | Two H200s, two workers per GPU, four complete episodes and a successful result merge | [42.77-GiB per-GPU peak](validation/20261119-concurrency.json) |
 | Eight-GPU evaluation | Ten per-model launchers and CPU sharding tests released | Eight physical GPUs running end to end |
 | Container image | 5.9-GB image published; expanded 113-test suites per variant passed inside the image; complete Full50 GPU simulator episode passed | [Download](https://huggingface.co/mxk1998/RoboDemo-Docker), [GPU run](validation/20261119-container.json) and [release follow-up](validation/20261120-release.json) |
-| CI | GitHub Actions runs offline code tests and website tests | [Code](https://github.com/robodemo-2027/RoboDemo/actions) and [website](https://github.com/robodemo-2027/robodemo-2027.github.io/actions/workflows/site-checks.yml) |
+| Policy and Refreward training | Complete sources, five configurations, data preparation and launchers released; 169 training CPU tests passed, 1 historical-fixture comparison skipped | [Training guide](../training/README.md) and [recorded runtime coverage](training-validation.md); Full50 saves weights only |
+| Training container | Dockerfile and pinned training dependencies released | Container build and GPU smoke test remain |
+| CI | All five Linux/Python 3.10 training/evaluation jobs passed | [Training-release run](https://github.com/robodemo-2027/RoboDemo/actions/runs/45940672497) and [website CI](https://github.com/robodemo-2027/robodemo-2027.github.io/actions/workflows/site-checks.yml) |
 
 The November 19 image passed **100 CPU tests for each policy variant**.
 Hosted code CI now runs the complete, expanded suite for each variant, plus
@@ -97,6 +99,9 @@ inspection of the included sample. The November 20
 passed **113 tests per variant**; the same suites also passed inside a newly
 imported copy of the published image. The static site has its own regression suite.
 These are software checks, not independent benchmark experiments.
+The November 27 training release adds three trainer families and the portable
+training-package tests, for **395 public CPU tests passed and 1 skipped**
+across evaluation and training. All five corresponding Linux CI jobs passed.
 
 The exported Docker image completed GPU validation through **Apptainer
 1.5.5-1** on H200 with driver 570.195.03, using only the image's Python
