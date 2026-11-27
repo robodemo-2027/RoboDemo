@@ -24,3 +24,26 @@ jobs:
         run: python -m pytest -q tests
       - name: Inspect recorded policy inputs
         run: python examples/predict_actions.py --inspect-only
+  training:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        family: [full50, corpus, robot]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      NO_ALBUMENTATIONS_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r environments/requirements-tests.txt -r environments/requirements-training.txt
+      - name: Training entrypoints, labels and synthetic scorer update
+        if: matrix.family == 'full50'
+        run: python -m pytest -q training/tests
+      - name: TBPTT, transitions and checkpoint recovery
+        run: python -m pytest -q training/policy/${{ matrix.family }}/tests

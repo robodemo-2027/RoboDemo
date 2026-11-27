@@ -138,8 +138,8 @@ python evaluation/summarize.py results/*/episodes.jsonl
 python evaluation/export_results.py --output outputs/result-tables
 ```
 
-Model architecture and evaluation are released. Training code and launch
-recipes remain on the [release roadmap](../README.md#release-status).
+Model architecture, evaluation and [complete training code](../training/README.md)
+are available. The training guide covers all five variants and Refreward.
 
 ## Docker, Parallel Evaluation And Examples
 

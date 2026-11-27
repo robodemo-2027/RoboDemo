@@ -1,0 +1,6 @@
+# Build with the project root as context after loading the evaluation image.
+ARG BASE_IMAGE=robodemo-evaluation:cu124
+FROM ${BASE_IMAGE}
+COPY environments/requirements-training.txt /opt/robodemo-environment/
+RUN python -m pip install -r /opt/robodemo-environment/requirements-training.txt
+WORKDIR /workspace/RoboDemo

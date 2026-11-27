@@ -25,6 +25,10 @@
 
 </div>
 
+**November 27, 2026: [complete training code](training/README.md) is now available.**
+Train Full50, C15, C30, C45, C15-wo and Refreward with included task splits,
+data preparation, launch scripts and checkpoint tools.
+
 **November 20, 2026 · [`v0.1-evaluation`](https://github.com/robodemo-2027/RoboDemo/releases/tag/v0.1-evaluation) is available.**
 Five checkpoints, complete evaluation results, two worked examples and a shared
 evaluation image, with profile-based asset setup and an Apptainer launcher.
@@ -49,7 +53,7 @@ evaluation image, with profile-based asset setup and an Apptainer launcher.
 - [x] **Asset preparation:** [profile-based downloads](docs/data-preparation.md), bundled temporal-encoder source, and resumable retrieval-feature extraction.
 - [x] **Managed containers:** [Apptainer instructions and launcher](docs/apptainer.md), without a nested Docker daemon.
 - [ ] **Validation next:** end-to-end evaluation on eight physical GPUs.
-- [ ] **Next release:** training code, training-data preparation and launch recipes.
+- [x] **Training:** [all five policy variants and Refreward](training/README.md), data preparation, task splits, training environment and launch recipes.
 
 **Start here:** [Choose a reproduction path](docs/reproduce.md) &middot;
 [Evaluate a checkpoint](docs/quickstart.md) &middot;
@@ -62,6 +66,9 @@ evaluation image, with profile-based asset setup and an Apptainer launcher.
 [Refreward weights and data](docs/retrieval.md).
 
 [Release notes](CHANGELOG.md) &middot; [Contributing](CONTRIBUTING.md).
+
+[Train a model](training/README.md) &middot;
+[Training validation](docs/training-validation.md).
 
 The [validation status](docs/reproduce.md#validation-status) records tested
 examples, simulator runs and container runtimes alongside remaining hardware checks.
@@ -349,16 +356,19 @@ comparisons, ablations, real-world results and inference measurements.
 | `models/robot/refreward` | Retrieval model and frozen feature extractors |
 | `evaluation` | Rollout, action aggregation, reference selection and summarization |
 | `configs` | Inference configurations, normalization and trial manifests |
-| `environments` | Evaluation dependency versions and simulator setup |
+| `environments` | Evaluation/training dependencies and container recipes |
 | `scripts/evaluate` | Single-GPU and eight-GPU launchers for every checkpoint |
+| `training` | Five-model policy training, Refreward training, data preparation and task splits |
+| `scripts/train` | Per-model single-node and multi-node training launchers |
 | `examples` | Recorded human/robot episode and two minimal inference workflows |
 | `results` | Episode logs, summary and per-task tables |
 | `docs/assets/paper` | Paper figures: original SVG and PDF, with web previews |
 
 The two policy source trees preserve their respective evaluation
 implementations. The original `demottt` module name is retained for checkpoint
-compatibility. Training launchers, optimizers and checkpoint-resume tooling
-will be released in the next stage.
+compatibility. The [training package](training/README.md) includes the
+corresponding training source families and checkpoint tools without changing
+the released evaluation implementations.
 
 </details>
 

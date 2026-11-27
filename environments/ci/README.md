@@ -5,7 +5,7 @@ Copies in this directory are available for reuse.
 
 | Template | Trigger | Purpose |
 | --- | --- | --- |
-| `offline-tests.yml` | Push or pull request | Complete human/robot CPU suites and sample checks |
+| `offline-tests.yml` | Push or pull request | Human/robot evaluation suites, three training families, entrypoints and sample checks |
 | `build-image.yml` | Manual dispatch | Build, check and publish the evaluation image |
 
 The jobs request only `contents: read`, not permission to modify repository
@@ -17,6 +17,9 @@ passed **113 tests per policy variant** after a fresh CPU dependency installatio
 and inspected the recorded policy inputs.
 The complete `pytest` suites cover TTT math, memory, TBPTT, DiT, checkpoint loading, planning,
 asset preparation and image publication.
+The training matrix additionally covers all five model configurations and
+launchers, Refreward label reconstruction and a synthetic scorer update,
+plus TBPTT and checkpoint recovery for each training source family.
 The [website CI](https://github.com/robodemo-2027/robodemo-2027.github.io/actions/workflows/site-checks.yml)
 separately checks numerical totals, animations, media metadata and generated
 evaluation commands.
@@ -29,6 +32,12 @@ or use a GPU. To run the same checks locally:
 ROBODEMO_TEST_VARIANT=human python -m pytest -q tests
 ROBODEMO_TEST_VARIANT=robot python -m pytest -q tests
 python examples/predict_actions.py --inspect-only
+CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  NO_ALBUMENTATIONS_UPDATE=1 python -m pytest -q training/tests
+for family in full50 corpus robot; do
+  CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+    NO_ALBUMENTATIONS_UPDATE=1 python -m pytest -q "training/policy/$family/tests"
+done
 ```
 
 In the complete evaluation environment, run the full suite with:

@@ -113,4 +113,5 @@ frame/time support, and object correspondences. Boxes use normalized
 letterboxed image coordinates; preprocessing is in
 `models/robot/refreward/preprocessing.py`.
 
-Scorer and policy training entry points remain part of the next release.
+Scorer and policy training entrypoints are included in the
+[training guide](../training/README.md#refreward-training).

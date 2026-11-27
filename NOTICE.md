@@ -5,10 +5,9 @@ LeRobot, Qwen and Refreward support code. Original third-party copyright
 headers and license notices are retained. They identify upstream components,
 not the anonymous authors of this submission.
 
-The inference packaging separates the training pipeline from model and
-evaluation code, uses configurable asset paths, and replaces workstation
-launch wrappers with a standalone evaluator. The model's numerical memory
-and action-prediction implementations are preserved.
+Training and evaluation use configurable asset paths and portable entrypoints
+instead of workstation launch wrappers. The model's numerical memory,
+optimization and action-prediction implementations are preserved.
 
 The licenses in `licenses/` apply to their corresponding components.
 Pretrained encoder weights, simulator assets and benchmark media retain
@@ -25,3 +24,5 @@ their original distribution terms.
 - Imitator Game human-video excerpt: Apache 2.0
   (`licenses/APACHE-2.0.txt`); source and extraction details are in
   `examples/assets/SOURCE.md`.
+- Imitator Game training language metadata and task splits:
+  `licenses/IMITATOR_GAME_LICENSE` (MIT), from the benchmark source repository.

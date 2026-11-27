@@ -19,7 +19,13 @@ The five model repositories and the
 share the same release tag. For manual `hf download` commands, add
 `--revision v0.1-evaluation`. The
 [asset preparation helper](data-preparation.md) already selects the recorded
-asset revisions. Training code remains planned for a later public release.
+asset revisions. This evaluation tag is unchanged. For the complete
+[training release](../training/README.md), clone the default branch instead:
+
+```bash
+git clone https://github.com/robodemo-2027/RoboDemo.git
+cd RoboDemo
+```
 
 ## Choose A Reproduction Path
 
@@ -31,6 +37,7 @@ asset revisions. Training code remains planned for a later public release.
 | Evaluate a checkpoint | [Quickstart](quickstart.md) | Linux, simulator, assets and one policy checkpoint |
 | Run parallel episodes | [GPU sizing and launchers](evaluation-scaling.md) | One model copy and simulator per worker |
 | Recompute published numbers | `python evaluation/summarize.py results/*/episodes.jsonl` | Included logs; no weights or GPU |
+| Train a policy or Refreward | [Training guide](../training/README.md) | Complete training media and backbone/encoder assets |
 
 All five checkpoints share the [evaluation environment](../environments/README.md).
 The standard C15-wo evaluation uses the included reference selections; it

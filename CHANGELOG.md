@@ -1,5 +1,15 @@
 # Release Notes
 
+## Training Release (November 27, 2026)
+
+- Complete policy training for Full50, C15, C30, C45 and C15-wo.
+- Data preparation, normalization, task splits and robot-reference maps.
+- Refreward training from the included GPT labels and rebuilt encoder features.
+- Per-model single-node/multi-node launchers and a training Dockerfile.
+- Full-state resume for the corpus/robot trainers; Full50 weights-only saves.
+- Training-to-public-inference checkpoint checks and CPU regression suites.
+- Portable paths and the same backbone namespace as the public evaluator.
+
 ## v0.1-evaluation
 
 - Five selected policy checkpoints with model-specific configurations.
@@ -12,7 +22,7 @@
 - Full human/robot CPU regression matrices on pushes and pull requests.
 - Versioned image publication without inheriting older GPU validation.
 
-Training code remains a separate, future release. Eight physical GPUs and
+This tag contains evaluation code only. Eight physical GPUs and
 Docker Engine GPU startup are not claimed as validated by this release.
 Real-world and ablation numbers are included as paper tables; this package
 is the five-model Imitator Game evaluation release, not a real-robot deployment.
