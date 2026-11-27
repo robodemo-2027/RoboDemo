@@ -38,17 +38,52 @@ PyTorch 2.6.0, with GPUs and encoder downloads disabled:
 
 | Suite | Result |
 | --- | --- |
-| Public training package and five launchers | 32 passed, 1 skipped |
+| Public training package, five launchers and train/eval contracts | 50 passed, 1 skipped |
 | Full50 training regressions | 21 passed |
 | Corpus training regressions | 58 passed |
 | Robot-reference training regressions | 58 passed |
 | Human-reference evaluation regressions | 113 passed |
 | Robot-reference evaluation regressions | 113 passed |
-| **Total** | **395 passed, 1 skipped** |
+| **Total** | **413 passed, 1 skipped** |
 
 The skipped test compares labels against a historical private archive;
 the public annotation reconstruction and scorer-update tests passed.
 Linux/Python 3.10 is covered separately by the release CI matrix.
+
+## Training-To-Evaluation Compatibility
+
+The November 27 follow-up added 18 offline checks in
+`training/tests/test_evaluation_contract.py`:
+
+- All five resolved model configurations match the evaluator's architecture
+  and data contracts, apart from training initialization and the historical
+  Full50 run label.
+- Shared policy, Dual-TTT, backbone, reference sampling and normalization
+  implementations match the evaluation sources.
+- All three trainer families load complete synthetic initialization weights
+  and reject missing or unexpected parameters.
+- Packed training tokens, action targets and conditioning boundaries agree
+  between training and evaluation sources.
+- Each trainer's optimizer and scheduler perform two CPU updates on a small
+  real Dual-TTT module with a synthetic backbone. Trainable parameter coverage
+  is exact, both memory paths receive gradients and frozen tensors stay fixed.
+- Saved weights load strictly in a separate process using the public
+  evaluator's loader. Reference preload and two execution-memory commits
+  produce exactly matching outputs.
+- Refreward's original training kernel updates a synthetic-feature scorer;
+  the public scorer strictly reloads its weights and reproduces its scores.
+
+Run just these checks without model downloads:
+
+```bash
+CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  NO_ALBUMENTATIONS_UPDATE=1 \
+  python -m pytest -q training/tests/test_evaluation_contract.py
+```
+
+No training blocker was found within this source/CPU verification scope.
+The small policy fixture uses CPU memory scans and an unfused optimizer;
+it does not execute CUDA/FlashAttention kernels or allocate the full backbone.
 
 These checks do not repeat full-duration training, measure new benchmark
 success rates or claim bitwise recreation of historical checkpoints.

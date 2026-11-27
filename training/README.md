@@ -228,6 +228,17 @@ for family in full50 corpus robot; do
 done
 ```
 
+To check training against the public evaluator specifically:
+
+```bash
+python -m pytest training/tests/test_evaluation_contract.py -q
+```
+
+This checks all five resolved configurations, shared numerical sources,
+packed training inputs, strict initialization, CPU optimizer updates and
+cross-process public-policy/scorer reloads using synthetic local tensors.
+It requires neither model downloads nor a GPU.
+
 [Validation notes](../docs/training-validation.md) distinguish current CPU
 release checks from the previously recorded real-data training and inference
 checks. Full-duration retraining was not repeated for this source release.
